@@ -1,14 +1,17 @@
 # Builds Sinowi on an Apple Silicon Mac and makes the installer DMG.
 # - Each push to the sinowi branch and each pull request: the DMG is a workflow
 #   artifact (Actions > the run > Artifacts).
-# - Each pushed tag vX.Y.Z: the DMG is also attached to the GitHub release of
-#   that tag. If that release does not exist, the workflow makes a draft release.
+# - Each published release (tag vX.Y.Z) and each pushed tag vX.Y.Z: the
+#   workflow attaches the DMG to the release of that tag. If that release does
+#   not exist, the workflow makes a draft release.
 name: macOS DMG
 
 on:
   push:
     branches: [sinowi, 'release-*']
     tags: ['v*']
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 

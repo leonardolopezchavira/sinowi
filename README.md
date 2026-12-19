@@ -180,10 +180,14 @@ GitHub Actions builds the DMG on an Apple Silicon runner
 1. Set the new version in `project(sinowi VERSION ...)` in `CMakeLists.txt`.
 2. Write the release notes in `docs/release-notes/v<version>.md`.
 3. Merge the changes into the `sinowi` branch.
-4. Push the tag `v<version>`, for example `v0.1.1`.
-5. Wait for the workflow to finish. The workflow makes a draft release with
-   the DMG.
-6. Examine the draft release. Then publish it.
+4. On GitHub, open **Releases > Draft a new release**.
+5. Type the new tag `v<version>`, for example `v0.1.1`. Select the target
+   branch `sinowi`.
+6. Paste the text of the release notes. Then click **Publish release**.
+7. Wait about 5 minutes. The workflow attaches the DMG to the release.
+
+You can also push the tag `v<version>` with git. Then the workflow makes a
+draft release with the DMG. Examine the draft release, then publish it.
 
 > **Note:** The workflow stops if the tag and the version in `CMakeLists.txt`
 > are different.
